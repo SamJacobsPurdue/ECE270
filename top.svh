@@ -25,7 +25,8 @@ module top (
   assign ss0[5] = pb[5];
   assign ss0[6] = pb[6];
   
-  bargraph u0(.in(pb[15:0]),.out({left[7:0],right[7:0]}));
+  //bargraph u0(.in(pb[15:0]),.out({left[7:0],right[7:0]}));
+  decode3to8 u1(.in(pb[2:0]),.out({ss7[7],ss6[7],ss5[7],ss4[7],ss3[7],ss2[7],ss1[7],ss0[7]}));
   
 endmodule
 
@@ -50,4 +51,20 @@ module bargraph (
   assign out[13] = |in[15:13];
   assign out[14] = |in[15:14];
   assign out[15] = |in[15];
+endmodule
+
+module decode3to8(
+  input logic [2:0] in,
+  output logic [7:0] out
+  
+);
+  assign out[0] = &~in[2:0];
+  assign out[1] = &~in[2:1] & in[0];
+  assign out[2] = ~&in[2] & in[1] &~ in[0];
+  assign out[3] = ~&in[2] & in[1] & in[0];
+  assign out[4] = in[2] &~ in[1] &~ in[0];
+  assign out[5] = in[2] & ~in[1] & in[0];
+  assign out[6] = &in[2:1] & ~in[0];
+  assign out[7] = &in[2:0];
+  
 endmodule
